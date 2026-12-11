@@ -1,0 +1,176 @@
+---
+const email = 'kyle@remote.haus';
+
+const apps = [
+  {
+    name: 'PocketDev',
+    blurb: 'Control AI coding agents from your phone. Runs on your own Linux server or Mac.',
+    shape: 'circle',
+    links: [
+      { label: 'pocketdev.run', href: 'https://pocketdev.run' },
+      { label: 'App Store', href: 'https://apps.apple.com/us/app/pocket-dev/id6762034037' },
+      { label: 'GitHub', href: 'https://github.com/kessenma/PocketDev' },
+    ],
+  },
+  {
+    name: 'Die Kartei',
+    blurb: 'A German tutor for iPhone, iPad and Mac: flashcards, grammar, stories and speaking practice.',
+    shape: 'square',
+    links: [
+      { label: 'diekartei.app', href: 'https://diekartei.app' },
+      { label: 'App Store', href: 'https://apps.apple.com/us/app/die-kartei/id6770390331' },
+      { label: 'Docs', href: 'https://docs.diekartei.app' },
+    ],
+  },
+  {
+    name: 'Firstline',
+    blurb: 'Open-source medical records for mission teams and clinics that work offline.',
+    shape: 'triangle',
+    links: [
+      { label: 'firstline.care', href: 'https://firstline.care' },
+      { label: 'Docs', href: 'https://docs.firstline.care' },
+      { label: 'GitHub', href: 'https://github.com/kessenma/firstline-emr' },
+    ],
+  },
+  {
+    name: 'ai-job-bot',
+    blurb: 'My own job-search helper. It collects listings, tracks applications and drafts cover letters.',
+    shape: 'half',
+    links: [{ label: 'GitHub', href: 'https://github.com/kessenma/ai-job-bot' }],
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kyle Essenmacher · remote.haus</title>
+    <meta name="description" content="Kyle Essenmacher builds mobile and web apps. Contact: kyle@remote.haus" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f4efe6" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="mark" aria-hidden="true">
+          <span class="circle"></span><span class="square"></span><span class="triangle"></span>
+        </div>
+        <p class="domain">remote.haus</p>
+        <h1>Kyle Essenmacher</h1>
+        <p class="intro">
+          I build mobile and web apps, mostly with React Native, Swift and TypeScript. I like small,
+          useful tools that you can run on your own hardware.
+        </p>
+        <a class="email" href={`mailto:${email}`}>{email}</a>
+      </header>
+
+      <section aria-labelledby="work">
+        <h2 id="work">Things I've made</h2>
+        <ul class="apps">
+          {apps.map((app) => (
+            <li>
+              <span class={`shape ${app.shape}`} aria-hidden="true"></span>
+              <div>
+                <h3>{app.name}</h3>
+                <p>{app.blurb}</p>
+                <p class="links">
+                  {app.links.map((l) => (
+                    <a href={l.href}>{l.label}</a>
+                  ))}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <footer>
+        <a href={`mailto:${email}`}>{email}</a>
+        <span>·</span>
+        <a href="https://github.com/kessenma">github.com/kessenma</a>
+      </footer>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --paper: #f4efe6;
+    --ink: #1a1a1a;
+    --muted: #5a554d;
+    --red: #d2372b;
+    --blue: #1f4e9c;
+    --yellow: #f2b705;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); color: var(--ink); }
+  body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  main { max-width: 40rem; margin: 0 auto; padding: 4rem 1.5rem 3rem; }
+  a { color: var(--blue); text-underline-offset: 3px; }
+  a:hover { color: var(--red); }
+
+  .mark { display: flex; gap: 6px; margin-bottom: 1.25rem; }
+  .mark span { width: 22px; height: 22px; display: block; }
+  .mark .circle { background: var(--red); border-radius: 50%; }
+  .mark .square { background: var(--blue); }
+  .mark .triangle { background: var(--yellow); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+  .domain {
+    margin: 0;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1 { margin: 0.2rem 0 0.8rem; font-size: 2.4rem; line-height: 1.1; letter-spacing: -0.02em; }
+  .intro { margin: 0 0 1.4rem; color: var(--ink); }
+  .email {
+    display: inline-block;
+    padding: 0.55rem 0.9rem;
+    border: 2px solid var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .email:hover { background: var(--ink); color: var(--paper); }
+
+  h2 {
+    margin: 3.5rem 0 1.25rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-top: 2px solid var(--ink);
+    padding-top: 0.75rem;
+  }
+  .apps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem; }
+  .apps li { display: grid; grid-template-columns: 28px 1fr; gap: 1rem; align-items: start; }
+  .apps h3 { margin: 0; font-size: 1.1rem; }
+  .apps p { margin: 0.2rem 0 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; font-size: 0.92rem; }
+
+  .shape { width: 22px; height: 22px; margin-top: 4px; display: block; }
+  .shape.circle { background: var(--red); border-radius: 50%; }
+  .shape.square { background: var(--blue); }
+  .shape.triangle { background: var(--yellow); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .shape.half { background: var(--ink); border-radius: 22px 22px 0 0; height: 11px; margin-top: 10px; }
+
+  footer {
+    margin-top: 4rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--ink);
+    font-size: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    color: var(--muted);
+  }
+</style>
