@@ -4,12 +4,14 @@ const email = 'kyle@remote.haus';
 const work = [
   {
     name: 'Baylor Scott & White Health',
+    logo: 'bswh',
     role: 'Now',
     blurb: 'Platform component team, supporting the patient experience on mobile and web.',
     links: [{ label: 'MyBSWHealth on the App Store', href: 'https://apps.apple.com/us/app/mybswhealth/id1000856979' }],
   },
   {
     name: 'Sunnova',
+    logo: 'sunnova',
     role: 'Mobile developer',
     blurb: 'Helped build Catalyst, the app solar dealerships use to send site surveys and install photos to Sunnova.',
     links: [
@@ -20,6 +22,7 @@ const work = [
   },
   {
     name: 'Ford Motor Company',
+    logo: 'ford',
     role: 'First job',
     blurb: 'Supported the FordPass app and worked with call center IT on Salesforce and Microsoft Dynamics.',
     links: [{ label: 'Ford app (formerly FordPass)', href: 'https://apps.apple.com/us/app/ford/id1095418609' }],
@@ -67,18 +70,21 @@ const apps = [
 const openSource = [
   {
     name: 'cactus-powersync-react-native',
+    logo: 'cactus',
     role: 'PowerSync Community',
     blurb: 'RAG fixes, a model download fix and a local SQLite database viewer.',
     links: [{ label: 'PR #1', href: 'https://github.com/powersync-community/cactus-powersync-react-native/pull/1' }],
   },
   {
     name: 'Coolify',
+    logo: 'coolify',
     role: 'Self-hosted PaaS',
     blurb: 'Escape key now closes the fullscreen logs view.',
     links: [{ label: 'PR #7632', href: 'https://github.com/coollabsio/coolify/pull/7632' }],
   },
   {
     name: 'Jean',
+    logo: 'jean',
     role: 'Coollabs',
     blurb: 'Fixed the Codex CLI install and added a settings link to the Open In menu.',
     links: [
@@ -88,6 +94,7 @@ const openSource = [
   },
   {
     name: 'react-native-macos',
+    logo: 'microsoft',
     role: 'Microsoft',
     blurb: 'Co-author on native text selection for the new architecture (Fabric, bridgeless).',
     links: [
@@ -97,6 +104,7 @@ const openSource = [
   },
   {
     name: 'react-native-webgpu',
+    logo: 'react-native',
     blurb: 'iOS support for bridgeless mode.',
     links: [{ label: 'PR #326', href: 'https://github.com/wcandillon/react-native-webgpu/pull/326' }],
   },
@@ -140,7 +148,11 @@ const sections = [
           <ul class="apps">
             {section.items.map((item) => (
               <li>
-                <span class={`shape ${item.shape ?? section.shape}`} aria-hidden="true"></span>
+                {item.logo ? (
+                  <img class="logo" src={`/logos/${item.logo}.png`} alt="" width="28" height="28" loading="lazy" />
+                ) : (
+                  <span class={`shape ${item.shape ?? section.shape}`} aria-hidden="true"></span>
+                )}
                 <div>
                   <h3>
                     {item.name} {item.role && <span class="role">{item.role}</span>}
@@ -235,6 +247,16 @@ const sections = [
   .shape.circle { background: var(--red); border-radius: 50%; }
   .shape.square { background: var(--blue); }
   .shape.triangle { background: var(--yellow); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .logo {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    border-radius: 6px;
+    filter: saturate(0.35);
+    opacity: 0.9;
+    transition: filter 0.2s, opacity 0.2s;
+  }
+  .apps li:hover .logo { filter: none; opacity: 1; }
   .shape.dot { width: 10px; height: 10px; margin: 8px 0 0 6px; background: var(--blue); border-radius: 50%; }
   .shape.bar { background: var(--ink); height: 6px; margin-top: 12px; }
   .role {
