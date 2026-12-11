@@ -1,6 +1,31 @@
 ---
 const email = 'kyle@remote.haus';
 
+const work = [
+  {
+    name: 'Baylor Scott & White Health',
+    role: 'Now',
+    blurb: 'Platform component team, supporting the patient experience on mobile and web.',
+    links: [{ label: 'MyBSWHealth on the App Store', href: 'https://apps.apple.com/us/app/mybswhealth/id1000856979' }],
+  },
+  {
+    name: 'Sunnova',
+    role: 'Mobile developer',
+    blurb: 'Helped build Catalyst, the app solar dealerships use to send site surveys and install photos to Sunnova.',
+    links: [
+      { label: 'Write-up', href: 'https://kessenma.github.io/sunnova' },
+      { label: 'App Store', href: 'https://apps.apple.com/us/app/sunnova-catalyst/id1664577662' },
+      { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.sunnova.dealermobileapp' },
+    ],
+  },
+  {
+    name: 'Ford Motor Company',
+    role: 'First job',
+    blurb: 'Supported the FordPass app and worked with call center IT on Salesforce and Microsoft Dynamics.',
+    links: [{ label: 'Ford app (formerly FordPass)', href: 'https://apps.apple.com/us/app/ford/id1095418609' }],
+  },
+];
+
 const apps = [
   {
     name: 'PocketDev',
@@ -66,6 +91,26 @@ const apps = [
         <a class="email" href={`mailto:${email}`}>{email}</a>
       </header>
 
+      <section aria-labelledby="jobs">
+        <h2 id="jobs">Where I've worked</h2>
+        <ul class="apps">
+          {work.map((job) => (
+            <li>
+              <span class="shape bar" aria-hidden="true"></span>
+              <div>
+                <h3>{job.name} <span class="role">{job.role}</span></h3>
+                <p>{job.blurb}</p>
+                <p class="links">
+                  {job.links.map((l) => (
+                    <a href={l.href}>{l.label}</a>
+                  ))}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section aria-labelledby="work">
         <h2 id="work">Things I've made</h2>
         <ul class="apps">
@@ -90,6 +135,8 @@ const apps = [
         <a href={`mailto:${email}`}>{email}</a>
         <span>·</span>
         <a href="https://github.com/kessenma">github.com/kessenma</a>
+        <span>·</span>
+        <a href="https://www.linkedin.com/in/kessenma/">LinkedIn</a>
       </footer>
     </main>
   </body>
@@ -161,6 +208,15 @@ const apps = [
   .shape.circle { background: var(--red); border-radius: 50%; }
   .shape.square { background: var(--blue); }
   .shape.triangle { background: var(--yellow); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .shape.bar { background: var(--ink); height: 6px; margin-top: 12px; }
+  .role {
+    margin-left: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
   .shape.half { background: var(--ink); border-radius: 22px 22px 0 0; height: 11px; margin-top: 10px; }
 
   footer {
