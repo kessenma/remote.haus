@@ -64,6 +64,49 @@ const apps = [
     links: [{ label: 'GitHub', href: 'https://github.com/kessenma/ai-job-bot' }],
   },
 ];
+const openSource = [
+  {
+    name: 'cactus-powersync-react-native',
+    role: 'PowerSync Community',
+    blurb: 'RAG fixes, a model download fix and a local SQLite database viewer.',
+    links: [{ label: 'PR #1', href: 'https://github.com/powersync-community/cactus-powersync-react-native/pull/1' }],
+  },
+  {
+    name: 'Coolify',
+    role: 'Self-hosted PaaS',
+    blurb: 'Escape key now closes the fullscreen logs view.',
+    links: [{ label: 'PR #7632', href: 'https://github.com/coollabsio/coolify/pull/7632' }],
+  },
+  {
+    name: 'Jean',
+    role: 'Coollabs',
+    blurb: 'Fixed the Codex CLI install and added a settings link to the Open In menu.',
+    links: [
+      { label: 'PR #243', href: 'https://github.com/coollabsio/jean/pull/243' },
+      { label: 'PR #235', href: 'https://github.com/coollabsio/jean/pull/235' },
+    ],
+  },
+  {
+    name: 'react-native-macos',
+    role: 'Microsoft',
+    blurb: 'Co-author on native text selection for the new architecture (Fabric, bridgeless).',
+    links: [
+      { label: 'PR #2864', href: 'https://github.com/microsoft/react-native-macos/pull/2864' },
+      { label: 'Commit 5ffc39f', href: 'https://github.com/microsoft/react-native-macos/commit/5ffc39f478c09e08528558a467e8f9aa53f1c87b' },
+    ],
+  },
+  {
+    name: 'react-native-webgpu',
+    blurb: 'iOS support for bridgeless mode.',
+    links: [{ label: 'PR #326', href: 'https://github.com/wcandillon/react-native-webgpu/pull/326' }],
+  },
+];
+
+const sections = [
+  { id: 'made', title: "Things I've made", shape: 'circle', items: apps },
+  { id: 'jobs', title: "Where I've worked", shape: 'bar', items: work },
+  { id: 'oss', title: 'Open source contributions', shape: 'dot', items: openSource },
+];
 ---
 
 <!doctype html>
@@ -91,45 +134,29 @@ const apps = [
         <a class="email" href={`mailto:${email}`}>{email}</a>
       </header>
 
-      <section aria-labelledby="jobs">
-        <h2 id="jobs">Where I've worked</h2>
-        <ul class="apps">
-          {work.map((job) => (
-            <li>
-              <span class="shape bar" aria-hidden="true"></span>
-              <div>
-                <h3>{job.name} <span class="role">{job.role}</span></h3>
-                <p>{job.blurb}</p>
-                <p class="links">
-                  {job.links.map((l) => (
-                    <a href={l.href}>{l.label}</a>
-                  ))}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="work">
-        <h2 id="work">Things I've made</h2>
-        <ul class="apps">
-          {apps.map((app) => (
-            <li>
-              <span class={`shape ${app.shape}`} aria-hidden="true"></span>
-              <div>
-                <h3>{app.name}</h3>
-                <p>{app.blurb}</p>
-                <p class="links">
-                  {app.links.map((l) => (
-                    <a href={l.href}>{l.label}</a>
-                  ))}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {sections.map((section) => (
+        <section aria-labelledby={section.id}>
+          <h2 id={section.id}>{section.title}</h2>
+          <ul class="apps">
+            {section.items.map((item) => (
+              <li>
+                <span class={`shape ${item.shape ?? section.shape}`} aria-hidden="true"></span>
+                <div>
+                  <h3>
+                    {item.name} {item.role && <span class="role">{item.role}</span>}
+                  </h3>
+                  <p>{item.blurb}</p>
+                  <p class="links">
+                    {item.links.map((l) => (
+                      <a href={l.href}>{l.label}</a>
+                    ))}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
 
       <footer>
         <a href={`mailto:${email}`}>{email}</a>
@@ -208,6 +235,7 @@ const apps = [
   .shape.circle { background: var(--red); border-radius: 50%; }
   .shape.square { background: var(--blue); }
   .shape.triangle { background: var(--yellow); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .shape.dot { width: 10px; height: 10px; margin: 8px 0 0 6px; background: var(--blue); border-radius: 50%; }
   .shape.bar { background: var(--ink); height: 6px; margin-top: 12px; }
   .role {
     margin-left: 0.4rem;
